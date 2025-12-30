@@ -3,8 +3,46 @@ import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-// ✅ CORRECT IMAGE PATH (NO /src)
+// ✅ CORRECT IMAGE PATH
 import executiveCarImg from "../../assets/images/executive-car.jpg";
+
+/* ---------------- Animations ---------------- */
+
+const imageFloat = {
+  animate: {
+    y: [0, -12, 0],
+    transition: {
+      duration: 6,
+      repeat: Infinity,
+      ease: "easeInOut"
+    }
+  }
+};
+
+const contentContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.2 }
+  }
+};
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" }
+  }
+};
+
+const badgePulse = {
+  animate: {
+    scale: [1, 1.05, 1],
+    transition: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+  }
+};
+
+/* ---------------- Component ---------------- */
 
 const TaxiServiceSection = () => {
   const serviceFeatures = [
@@ -19,29 +57,43 @@ const TaxiServiceSection = () => {
 
         {/* LEFT SIDE: IMAGE */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
+          initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.8 }}
           className="relative"
         >
-          <div className="rounded-[30px] overflow-hidden shadow-2xl">
+          <motion.div
+            variants={imageFloat}
+            animate="animate"
+            className="rounded-[30px] overflow-hidden shadow-2xl"
+          >
             <img
               src={executiveCarImg}
               alt="Executive Car Service"
-              className="w-full h-[400px] md:h-[500px] object-cover"
+              className="w-full h-100 md:h-125 object-cover"
             />
-          </div>
+          </motion.div>
 
           {/* PRICE BADGE */}
-          <div className="absolute bottom-6 right-6 bg-[#1a1a1a] text-[#FFC107] px-6 py-3 rounded-xl font-black text-sm shadow-xl">
+          <motion.div
+            variants={badgePulse}
+            animate="animate"
+            className="absolute bottom-6 right-6 bg-[#1a1a1a] text-[#FFC107] px-6 py-3 rounded-xl font-black text-sm shadow-xl"
+          >
             From $10 / Ride
-          </div>
+          </motion.div>
         </motion.div>
 
         {/* RIGHT SIDE: CONTENT */}
-        <div className="space-y-8">
-          <header>
+        <motion.div
+          variants={contentContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="space-y-8"
+        >
+          <motion.header variants={fadeUp}>
             <h3
               className="text-5xl md:text-7xl font-black italic uppercase text-zinc-900 leading-[0.9] mb-4"
               style={{ fontFamily: "'Permanent Marker', cursive" }}
@@ -54,29 +106,38 @@ const TaxiServiceSection = () => {
               Experience unparalleled luxury with our executive airport fleet.
               Perfect for business travel, night runs, or premium city rides.
             </p>
-          </header>
+          </motion.header>
 
           {/* FEATURES */}
           <ul className="space-y-4">
             {serviceFeatures.map((feature, idx) => (
-              <li
+              <motion.li
                 key={idx}
-                className="flex items-center gap-3 text-zinc-500 font-bold uppercase italic text-xs tracking-widest"
+                variants={fadeUp}
+                whileHover={{ x: 10 }}
+                className="flex items-center gap-3 text-zinc-500 font-bold uppercase italic text-xs tracking-widest cursor-default"
               >
                 <CheckCircle2 size={18} className="text-[#FFC107]" />
                 {feature}
-              </li>
+              </motion.li>
             ))}
           </ul>
 
-          <div className="pt-6">
+          <motion.div variants={fadeUp} className="pt-6">
             <Link to="/contact">
-              <button className="px-14 py-4 border-2 border-zinc-900 text-zinc-900 font-black uppercase tracking-widest text-xs hover:bg-zinc-900 hover:text-white transition-all rounded-lg shadow-md">
+              <motion.button
+                whileHover={{
+                  y: -4,
+                  boxShadow: "0px 20px 40px rgba(0,0,0,0.2)"
+                }}
+                whileTap={{ scale: 0.95 }}
+                className="px-14 py-4 border-2 border-zinc-900 text-zinc-900 font-black uppercase tracking-widest text-xs hover:bg-zinc-900 hover:text-white transition-all rounded-lg shadow-md"
+              >
                 BOOK NOW
-              </button>
+              </motion.button>
             </Link>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
       </div>
     </section>
